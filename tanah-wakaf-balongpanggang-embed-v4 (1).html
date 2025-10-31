@@ -1,0 +1,293 @@
+
+<!-- EMBED-ONLY v4 (tambah chart peruntukan di bawah filter) -->
+<style>
+#wakaf-app, #wakaf-app * { writing-mode: horizontal-tb !important; box-sizing: border-box; }
+#wakaf-app { font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica, Arial, sans-serif; color:#0f172a; }
+#wakaf-app .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+#wakaf-app .hero { background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid #e5e7eb; border-left:0; border-right:0; }
+#wakaf-app .hero .chips span { display:inline-block; background:#eef2ff; color:#334155; padding:.3rem .6rem; border-radius:999px; font-size:.85rem; margin-right:.4rem; margin-bottom:.4rem; }
+#wakaf-app h1, #wakaf-app h2, #wakaf-app h3 { margin: 0 0 .6rem; line-height: 1.25; }
+#wakaf-app .lead { color:#475569; }
+#wakaf-app .grid { display:grid; gap:16px; }
+#wakaf-app .grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+#wakaf-app .grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+#wakaf-app .card { background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:16px; box-shadow: 0 8px 20px rgba(0,0,0,.04); }
+#wakaf-app .kpi .label { color:#64748b; font-size:.85rem; }
+#wakaf-app .kpi .value { font-size:1.75rem; font-weight:700; }
+#wakaf-app .filters label { display:block; font-size:.85rem; color:#64748b; margin:6px 0; }
+#wakaf-app select, #wakaf-app button { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e5e7eb; background:#fff; }
+#wakaf-app button { cursor:pointer; }
+#wakaf-app .section { padding:24px 0; }
+#wakaf-app footer { color:#64748b; font-size:.9rem; }
+#wakaf-app table { width:100%; border-collapse: collapse; }
+#wakaf-app th, #wakaf-app td { border-bottom:1px solid #e5e7eb; padding:8px 10px; text-align:left; }
+#wakaf-app th.sortable { cursor:pointer; user-select:none; }
+#wakaf-app .pagination { display:flex !important; flex-direction: row !important; gap:6px; flex-wrap: wrap; margin-top:10px; align-items:center; }
+#wakaf-app .pagination button { all: unset; display:inline-flex !important; align-items:center; justify-content:center; min-width:36px; padding:6px 10px; border-radius:8px; border:1px solid #e5e7eb; background:#fff; line-height:1; box-shadow:none; }
+#wakaf-app .pagination button[disabled] { opacity:.5; pointer-events:none; }
+#wakaf-app canvas { width:100%; height:260px; border-radius:12px; background:#fff; }
+/* Hide any TOC */
+.post-body [id*="toc"], .post-body [class*="toc"], #toc, #toc_container, #toc-container, .toc, .post-toc, .table-of-contents, .tocify, .ez-toc-container, #ez-toc-container { display:none !important; height:0 !important; margin:0 !important; padding:0 !important; }
+@media (max-width: 900px) {
+  #wakaf-app .grid.cols-2 { grid-template-columns: 1fr; }
+  #wakaf-app .grid.cols-3 { grid-template-columns: 1fr; }
+}
+</style>
+
+<div id="wakaf-app">
+  <div class="hero section">
+    <div class="container">
+      <h1>Data Tanah Wakaf Kecamatan Balongpanggang</h1>
+      <p class="lead">Ringkasan data tanah wakaf per desa, peruntukan, dan nazhir. Halaman ini interaktif—Anda dapat mencari, memfilter, serta mengunduh data untuk keperluan pelaporan.</p>
+      <div class="chips">
+        <span>🌾 220.918 m² total luas</span>
+        <span>🏘️ 25 desa</span>
+        <span>🗂️ 260 bidang</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container grid cols-2">
+      <div class="left">
+        <div class="card">
+          <h3>Filter Cepat</h3>
+          <div class="filters">
+            <label>Desa</label>
+            <select id="filter-desa">
+              <option value="">Semua</option>
+              <option value="BABATAN">BABATAN</option><option value="BALONGPANGGANG">BALONGPANGGANG</option><option value="BANDUNGSEKARAN">BANDUNGSEKARAN</option><option value="BANJARAGUNG">BANJARAGUNG</option><option value="BRANGKAL">BRANGKAL</option><option value="DAPET">DAPET</option><option value="DOHOAGUNG">DOHOAGUNG</option><option value="GANGGANG">GANGGANG</option><option value="JOMBANGDELIK">JOMBANGDELIK</option><option value="KARANGSEMANDING">KARANGSEMANDING</option><option value="KEDUNGPRING">KEDUNGPRING</option><option value="KEDUNGSUMBER">KEDUNGSUMBER</option><option value="KLOTOK">KLOTOK</option><option value="MOJOGEDE">MOJOGEDE</option><option value="NGAMPEL">NGAMPEL</option><option value="NGASIN">NGASIN</option><option value="PACUH">PACUH</option><option value="PINGGIR">PINGGIR</option><option value="PUCUNG">PUCUNG</option><option value="SEKARPUTIH">SEKARPUTIH</option><option value="TANAHLANDEAN">TANAHLANDEAN</option><option value="TENGGOR">TENGGOR</option><option value="WAHAS">WAHAS</option><option value="WONOREJO">WONOREJO</option><option value="WOTANSARI">WOTANSARI</option>
+            </select>
+            <label>Peruntukan</label>
+            <select id="filter-peruntukan">
+              <option value="">Semua</option>
+              <option value="Makam">Makam</option><option value="Masjid">Masjid</option><option value="Musholla">Musholla</option><option value="Pesantren">Pesantren</option><option value="Sekolah">Sekolah</option><option value="Sosial Lainnya">Sosial Lainnya</option>
+            </select>
+            <label>Nazhir</label>
+            <select id="filter-nazhir">
+              <option value="">Semua</option>
+              <option value=" Muhammadiyah/ Af Dinawi,Drs"> Muhammadiyah/ Af Dinawi,Drs</option><option value="A.CHUSAINI">A.CHUSAINI</option><option value="A.JAMAL">A.JAMAL</option><option value="A.POCHID">A.POCHID</option><option value="ABD.LATIF">ABD.LATIF</option><option value="ABD.POKID">ABD.POKID</option><option value="ABD.ROHMAN">ABD.ROHMAN</option><option value="ABU QOSIM">ABU QOSIM</option><option value="ALI HUSNAN">ALI HUSNAN</option><option value="ALI KHOSNAN">ALI KHOSNAN</option><option value="ALI KUSNAN">ALI KUSNAN</option><option value="Badan Hukum NU /Farikin">Badan Hukum NU /Farikin</option><option value="CHUSNAN ALI">CHUSNAN ALI</option><option value="DAKIM">DAKIM</option><option value="FARKAN HS">FARKAN HS</option><option value="H. ABD WAHAB">H. ABD WAHAB</option><option value="H.A.SALAM">H.A.SALAM</option><option value="H.ABD.SALAM">H.ABD.SALAM</option><option value="H.AHMAD SUCHAIMI">H.AHMAD SUCHAIMI</option><option value="H.DAWAM">H.DAWAM</option><option value="H.DOEL MATIN">H.DOEL MATIN</option><option value="H.M TAKIM">H.M TAKIM</option><option value="H.M.MUSTAKIM">H.M.MUSTAKIM</option><option value="H.MOH.SAWAM">H.MOH.SAWAM</option><option value="H.MUSTAKIM">H.MUSTAKIM</option><option value="H.MUSTHOFA">H.MUSTHOFA</option><option value="H.MUSTOFA">H.MUSTOFA</option><option value="H.SOLEH">H.SOLEH</option><option value="HASLAM">HASLAM</option><option value="HASYIM">HASYIM</option><option value="JAMAL">JAMAL</option><option value="KASDAM">KASDAM</option><option value="KASDAN">KASDAN</option><option value="KH.IHYA'ULUMUDDIN">KH.IHYA'ULUMUDDIN</option><option value="KOSIM">KOSIM</option><option value="Kusman Hadi">Kusman Hadi</option><option value="M.HASJIM">M.HASJIM</option><option value="M.HASUN">M.HASUN</option><option value="M.ILYAS ROFIQ">M.ILYAS ROFIQ</option><option value="M.KHALAL">M.KHALAL</option><option value="M.TAKRIB">M.TAKRIB</option><option value="M.TAKRIP">M.TAKRIP</option><option value="M.TANI NURHASJIM">M.TANI NURHASJIM</option><option value="M.TARI">M.TARI</option><option value="M.TARI NURHASJIM">M.TARI NURHASJIM</option><option value="M.TARI NURHASYIM">M.TARI NURHASYIM</option><option value="M.WAJIH">M.WAJIH</option><option value="MATALI">MATALI</option><option value="MOH ILHAM">MOH ILHAM</option><option value="MOH UMAR">MOH UMAR</option><option value="MOH.UMAR">MOH.UMAR</option><option value="MOH.WAJIH">MOH.WAJIH</option><option value="MUHAJID">MUHAJID</option><option value="MUHAJIR">MUHAJIR</option><option value="MUHAMMAD">MUHAMMAD</option><option value="MUHAMMAD REBAN">MUHAMMAD REBAN</option><option value="MUHAMMADIYAH">MUHAMMADIYAH</option><option value="MUJAHID">MUJAHID</option><option value="Muhammadiyah">Muhammadiyah</option><option value="Muslimin">Muslimin</option><option value="NU / Ahmad Nurul Huda,S.H.MK,n.">NU / Ahmad Nurul Huda,S.H.MK,n.</option><option value="NU / FARIHIN">NU / FARIHIN</option><option value="NU /Farihin">NU /Farihin</option><option value="ORGANISASI NU">ORGANISASI NU</option><option value="Ponco">Ponco</option><option value="SENAWI">SENAWI</option><option value="SUGENG ISMAIL">SUGENG ISMAIL</option><option value="SUGIANTO">SUGIANTO</option><option value="SUMADIYONO">SUMADIYONO</option><option value="SUPENO">SUPENO</option><option value="SUWAJIR">SUWAJIR</option><option value="WALAS HP">WALAS HP</option><option value="Yayasan Assalam Nunik Khurdiatun">Yayasan Assalam Nunik Khurdiatun</option>
+            </select>
+            <div style="height:8px"></div>
+            <button id="reset-filters">Reset Filter</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Komposisi Peruntukan (Jumlah Bidang)</h3>
+          <canvas id="chart-peruntukan"></canvas>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Ringkasan</h3>
+          <div class="grid cols-3 kpi">
+            <div><div class="label">Total Bidang</div><div class="value">260</div></div>
+            <div><div class="label">Total Luas (m²)</div><div class="value">220.918</div></div>
+            <div><div class="label">Jumlah Desa</div><div class="value">25</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>10 Desa dengan Jumlah Bidang Terbanyak</h3>
+          <canvas id="chart-bidang"></canvas>
+        </div>
+        <div class="card">
+          <h3>10 Desa dengan Total Luas Terbesar</h3>
+          <canvas id="chart-luas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+          <h3 style="margin:0">Tabel Data Tanah Wakaf</h3>
+          <button id="btn-export">Unduh CSV</button>
+        </div>
+        <div style="overflow:auto;">
+          <table id="wakaf-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-key="no">No</th>
+                <th class="sortable" data-key="desa">Desa</th>
+                <th class="sortable" data-key="wakif">Wakif</th>
+                <th class="sortable" data-key="peruntukan">Peruntukan</th>
+                <th class="sortable" data-key="luas_m2">Luas (m²)</th>
+                <th class="sortable" data-key="nazhir">Nazhir</th>
+                <th class="sortable" data-key="tanggal_aiw">Tanggal AIW</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <footer> Sumber data: KUA Kecamatan Balongpanggang. Untuk pembaruan/koreksi data, silakan hubungi admin KUA. </footer>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"no": 1, "desa": "BABATAN", "wakif": "ALI P.SUPARI", "peruntukan": "Masjid", "luas_m2": 625.0, "nazhir": "M.HASUN", "tanggal_aiw": "3/9/1991"}, {"no": 2, "desa": "BABATAN", "wakif": "NAPI P.SURIP", "peruntukan": "Masjid", "luas_m2": 420.0, "nazhir": "M.HASUN", "tanggal_aiw": "3/9/1991"}, {"no": 3, "desa": "BABATAN", "wakif": "MUSTAKIM", "peruntukan": "Sekolah", "luas_m2": 2220.0, "nazhir": "M.HASUN", "tanggal_aiw": "3/9/1991"}, {"no": 4, "desa": "BABATAN", "wakif": "DONO", "peruntukan": "Musholla", "luas_m2": 110.0, "nazhir": "M.TAKRIP", "tanggal_aiw": "11/9/1992"}, {"no": 5, "desa": "BABATAN", "wakif": "TALIM", "peruntukan": "Masjid", "luas_m2": 1000.0, "nazhir": "M.TAKRIP", "tanggal_aiw": "11/9/1992"}, {"no": 6, "desa": "BABATAN", "wakif": "KASRI", "peruntukan": "Masjid", "luas_m2": 500.0, "nazhir": "M.TAKRIB", "tanggal_aiw": "9/11/1992"}, {"no": 7, "desa": "BABATAN", "wakif": "SULTON HADI", "peruntukan": "Masjid", "luas_m2": 1711.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "10/17/2013"}, {"no": 8, "desa": "BABATAN", "wakif": "SARNI", "peruntukan": "Musholla", "luas_m2": 149.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 9, "desa": "BABATAN", "wakif": "SUNARI", "peruntukan": "Musholla", "luas_m2": 136.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 10, "desa": "BABATAN", "wakif": "SUNARI", "peruntukan": "Sekolah", "luas_m2": 450.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 11, "desa": "BABATAN", "wakif": "SUNARI", "peruntukan": "Masjid", "luas_m2": 600.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 12, "desa": "BABATAN", "wakif": "ARINI MIFTAHAL JANNAH", "peruntukan": "Masjid", "luas_m2": 1382.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "3/17/2023"}, {"no": 13, "desa": "BABATAN", "wakif": "ARINI MIFTAHAL JANNAH", "peruntukan": "Masjid", "luas_m2": 579.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "3/17/2023"}, {"no": 14, "desa": "BALONGPANGGANG", "wakif": "A.FATONI", "peruntukan": "Musholla", "luas_m2": 200.0, "nazhir": "MUHAMMADIYAH", "tanggal_aiw": "2/15/1999"}, {"no": 15, "desa": "BALONGPANGGANG", "wakif": "KASIYATI BIN LEGO", "peruntukan": "Masjid", "luas_m2": 153.0, "nazhir": "H.ABD.SALAM", "tanggal_aiw": "2/28/1991"}, {"no": 16, "desa": "BALONGPANGGANG", "wakif": "SAID HM MASKUN", "peruntukan": "Musholla", "luas_m2": 83.0, "nazhir": "H.ABD.SALAM", "tanggal_aiw": "2/28/1991"}, {"no": 17, "desa": "BALONGPANGGANG", "wakif": "SONO B.KASIM", "peruntukan": "Musholla", "luas_m2": 400.0, "nazhir": "H.ABD.SALAM", "tanggal_aiw": "2/28/1991"}, {"no": 18, "desa": "BALONGPANGGANG", "wakif": "TEMOE", "peruntukan": "Sosial Lainnya", "luas_m2": 1812.0, "nazhir": "H.ABD.SALAM", "tanggal_aiw": "2/26/1991"}, {"no": 19, "desa": "BALONGPANGGANG", "wakif": "KARMAN P.TASLIM", "peruntukan": "Masjid", "luas_m2": 1920.0, "nazhir": "H.DAWAM", "tanggal_aiw": "2/21/1991"}, {"no": 20, "desa": "BALONGPANGGANG", "wakif": "GARINTEN", "peruntukan": "Masjid", "luas_m2": 880.0, "nazhir": "MUHAJID", "tanggal_aiw": "2/21/1991"}, {"no": 21, "desa": "BALONGPANGGANG", "wakif": "DUL P.ASLI", "peruntukan": "Masjid", "luas_m2": 850.0, "nazhir": "H.A.SALAM", "tanggal_aiw": "8/18/1992"}, {"no": 22, "desa": "BALONGPANGGANG", "wakif": "H. ABD. AFANDI", "peruntukan": "Masjid", "luas_m2": 2635.0, "nazhir": "H. ABD WAHAB", "tanggal_aiw": "5/9/1985"}, {"no": 23, "desa": "BALONGPANGGANG", "wakif": "TIMAH B.SARKATI", "peruntukan": "Sosial Lainnya", "luas_m2": 1355.0, "nazhir": "MUHAJIR", "tanggal_aiw": "9/12/1990"}, {"no": 24, "desa": "BALONGPANGGANG", "wakif": "TIMAH B.SARKATIH", "peruntukan": "Sosial Lainnya", "luas_m2": 1175.0, "nazhir": "MUHAJIR", "tanggal_aiw": "9/12/1990"}, {"no": 25, "desa": "BALONGPANGGANG", "wakif": "SARAH", "peruntukan": "Masjid", "luas_m2": 840.0, "nazhir": "MUHAJID", "tanggal_aiw": "10/28/1993"}, {"no": 26, "desa": "BALONGPANGGANG", "wakif": "MASTUR", "peruntukan": "Masjid", "luas_m2": 503.0, "nazhir": "MUHAMMADIYAH", "tanggal_aiw": "2/4/2008"}, {"no": 27, "desa": "BALONGPANGGANG", "wakif": "DRS. CHUSNUN", "peruntukan": "Sekolah", "luas_m2": 172.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "2/8/2011"}, {"no": 28, "desa": "BALONGPANGGANG", "wakif": "ZAENAL ARIFIN", "peruntukan": "Masjid", "luas_m2": 192.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "4/4/2011"}, {"no": 29, "desa": "BALONGPANGGANG", "wakif": "M.ILYAS", "peruntukan": "Sekolah", "luas_m2": 2776.0, "nazhir": "M.ILYAS ROFIQ", "tanggal_aiw": "10/1/2001"}, {"no": 30, "desa": "BALONGPANGGANG", "wakif": "DRS. CHUSNUN", "peruntukan": "Masjid", "luas_m2": 369.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "1/14/2009"}, {"no": 31, "desa": "BALONGPANGGANG", "wakif": "DRS.CHUSNUN", "peruntukan": "Sosial Lainnya", "luas_m2": 1095.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "10/17/2013"}, {"no": 32, "desa": "BALONGPANGGANG", "wakif": "DRS. CHUSNUN", "peruntukan": "Sosial Lainnya", "luas_m2": 852.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "10/17/2013"}, {"no": 33, "desa": "BALONGPANGGANG", "wakif": "DRS.CHUSNUN", "peruntukan": "Sekolah", "luas_m2": 525.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "9/23/2014"}, {"no": 34, "desa": "BALONGPANGGANG", "wakif": "DRS.CHUSNUN", "peruntukan": "Sekolah", "luas_m2": 1025.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "2/11/2015"}, {"no": 35, "desa": "BALONGPANGGANG", "wakif": "DRS.CHUSNUN", "peruntukan": "Sekolah", "luas_m2": 1720.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "2/8/2011"}, {"no": 36, "desa": "BALONGPANGGANG", "wakif": "SetiyoDjainul Anam", "peruntukan": "Masjid", "luas_m2": 800.0, "nazhir": "NU /Farihin", "tanggal_aiw": "09/02/2022"}, {"no": 37, "desa": "BALONGPANGGANG", "wakif": "SetiyoDjainul Anam", "peruntukan": "Masjid", "luas_m2": 1314.0, "nazhir": "NU /Farihin", "tanggal_aiw": "09/02/2022"}, {"no": 38, "desa": "BALONGPANGGANG", "wakif": "Moh. Ridlwan", "peruntukan": "Sosial Lainnya", "luas_m2": 347.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "21/02/2022"}, {"no": 39, "desa": "BALONGPANGGANG", "wakif": "Arsyad Mawardi", "peruntukan": "Musholla", "luas_m2": 346.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "17/06/2022"}, {"no": 40, "desa": "BALONGPANGGANG", "wakif": "Ngari", "peruntukan": "Sekolah", "luas_m2": 310.0, "nazhir": "NU /Farihin", "tanggal_aiw": "17/06/2022"}, {"no": 41, "desa": "BALONGPANGGANG", "wakif": "Muhaimin", "peruntukan": "Sekolah", "luas_m2": 251.0, "nazhir": "NU /Farihin", "tanggal_aiw": "17/06/2022"}, {"no": 42, "desa": "BALONGPANGGANG", "wakif": "Dra.Lilik Aslikha", "peruntukan": "Musholla", "luas_m2": 64.0, "nazhir": "NU /Farihin", "tanggal_aiw": "17/06/2022"}, {"no": 43, "desa": "BANDUNGSEKARAN", "wakif": "PONIDI P.SALIKAN", "peruntukan": "Masjid", "luas_m2": 630.0, "nazhir": "SUPENO", "tanggal_aiw": "11/22/1990"}, {"no": 44, "desa": "BANDUNGSEKARAN", "wakif": "KADRIS", "peruntukan": "Masjid", "luas_m2": 375.0, "nazhir": "SUPENO", "tanggal_aiw": "11/22/1990"}, {"no": 45, "desa": "BANDUNGSEKARAN", "wakif": "MARKONI", "peruntukan": "Makam", "luas_m2": 2190.0, "nazhir": "SUPENO", "tanggal_aiw": "11/22/1990"}, {"no": 46, "desa": "BANDUNGSEKARAN", "wakif": "SAMIN", "peruntukan": "Masjid", "luas_m2": 992.0, "nazhir": "SUPENO", "tanggal_aiw": "0990-11-22"}, {"no": 47, "desa": "BANDUNGSEKARAN", "wakif": "H.KASMADI", "peruntukan": "Masjid", "luas_m2": 1305.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "2/8/2011"}, {"no": 48, "desa": "BANJARAGUNG", "wakif": "WARTI", "peruntukan": "Masjid", "luas_m2": 165.0, "nazhir": "MOH.WAJIH", "tanggal_aiw": "3/1/1991"}, {"no": 49, "desa": "BANJARAGUNG", "wakif": "KUKUP B.SUWARNI", "peruntukan": "Masjid", "luas_m2": 203.0, "nazhir": "M.WAJIH", "tanggal_aiw": "10/15/1992"}, {"no": 50, "desa": "BANJARAGUNG", "wakif": "P.SUHARTO", "peruntukan": "Masjid", "luas_m2": 213.0, "nazhir": "M.WAJIH", "tanggal_aiw": "10/6/1992"}, {"no": 51, "desa": "BANJARAGUNG", "wakif": "Siswanto", "peruntukan": "Masjid", "luas_m2": 500.0, "nazhir": "NU /Farihin", "tanggal_aiw": "28/06/2022"}, {"no": 52, "desa": "BANJARAGUNG", "wakif": "Siti Marini", "peruntukan": "Sekolah", "luas_m2": 102.0, "nazhir": "NU /Farihin", "tanggal_aiw": "28/06/2022"}, {"no": 53, "desa": "BANJARAGUNG", "wakif": "Hariono", "peruntukan": "Sekolah", "luas_m2": 1729.0, "nazhir": "NU /Farihin", "tanggal_aiw": "28/06/2022"}, {"no": 54, "desa": "BANJARAGUNG", "wakif": "Indah Wijayani", "peruntukan": "Sekolah", "luas_m2": 432.0, "nazhir": "NU /Farihin", "tanggal_aiw": "28/06/2022"}, {"no": 55, "desa": "BANJARAGUNG", "wakif": "Basis", "peruntukan": "Masjid", "luas_m2": 114.0, "nazhir": "NU /Farihin", "tanggal_aiw": "28/06/2022"}, {"no": 56, "desa": "BRANGKAL", "wakif": "KAMAH", "peruntukan": "Masjid", "luas_m2": 302.0, "nazhir": "M.TANI NURHASJIM", "tanggal_aiw": "10/17/1992"}, {"no": 57, "desa": "BRANGKAL", "wakif": "RAIMAN", "peruntukan": "Musholla", "luas_m2": 169.0, "nazhir": "M.TARI NURHASJIM", "tanggal_aiw": "10/17/1992"}, {"no": 58, "desa": "BRANGKAL", "wakif": "SEMO P.TANDOR", "peruntukan": "Masjid", "luas_m2": 250.0, "nazhir": "M.TARI NURHASYIM", "tanggal_aiw": "10/13/1992"}, {"no": 59, "desa": "BRANGKAL", "wakif": "TEMO.P.N.CHOLIS", "peruntukan": "Musholla", "luas_m2": 124.0, "nazhir": "M.TARI NURHASYIM", "tanggal_aiw": "10/13/1992"}, {"no": 60, "desa": "BRANGKAL", "wakif": "TARMI", "peruntukan": "Masjid", "luas_m2": 313.0, "nazhir": "M.TARI", "tanggal_aiw": "10/13/1992"}, {"no": 61, "desa": "BRANGKAL", "wakif": "TAMAN", "peruntukan": "Sosial Lainnya", "luas_m2": 144.0, "nazhir": "MUHAMMADIYAH", "tanggal_aiw": "2/25/2015"}, {"no": 62, "desa": "BRANGKAL", "wakif": "Dodik Setiawan,SE", "peruntukan": "Sekolah", "luas_m2": 70.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 63, "desa": "BRANGKAL", "wakif": "Bambang Setiawan", "peruntukan": "Sekolah", "luas_m2": 135.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 64, "desa": "BRANGKAL", "wakif": "Hj. Pasri", "peruntukan": "Musholla", "luas_m2": 140.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": ""}, {"no": 65, "desa": "BRANGKAL", "wakif": "Budi", "peruntukan": "Masjid", "luas_m2": 550.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 66, "desa": "BRANGKAL", "wakif": "Suprayitno", "peruntukan": "Musholla", "luas_m2": 388.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 67, "desa": "BRANGKAL", "wakif": "Dodik Setiawan,SE", "peruntukan": "Sekolah", "luas_m2": 244.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 68, "desa": "BRANGKAL", "wakif": "Dodik Setiawan,SE", "peruntukan": "Masjid", "luas_m2": 1332.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 69, "desa": "BRANGKAL", "wakif": "Dodik Setiawan,SE", "peruntukan": "Masjid", "luas_m2": 172.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 70, "desa": "BRANGKAL", "wakif": "Tomo", "peruntukan": "Masjid", "luas_m2": 100.0, "nazhir": " Muhammadiyah/ Af Dinawi,Drs", "tanggal_aiw": "16/02/2022"}, {"no": 71, "desa": "DAPET", "wakif": "ALI", "peruntukan": "Masjid", "luas_m2": 117.0, "nazhir": "H.M.MUSTAKIM", "tanggal_aiw": "11/8/1990"}, {"no": 72, "desa": "DAPET", "wakif": "TOPURO RAKIMAN", "peruntukan": "Masjid", "luas_m2": 291.0, "nazhir": "H.M.MUSTAKIM", "tanggal_aiw": "11/8/1990"}, {"no": 73, "desa": "DAPET", "wakif": "TOSUMO P.SAMPUN", "peruntukan": "Sekolah", "luas_m2": 452.0, "nazhir": "H.M TAKIM", "tanggal_aiw": "11/4/1992"}, {"no": 74, "desa": "DAPET", "wakif": "TARMI", "peruntukan": "Musholla", "luas_m2": 30.0, "nazhir": "H.MUSTAKIM", "tanggal_aiw": "10/31/1992"}, {"no": 75, "desa": "DAPET", "wakif": "WASIRAH", "peruntukan": "Musholla", "luas_m2": 160.0, "nazhir": "H.MUSTAKIM", "tanggal_aiw": "10/29/1992"}, {"no": 76, "desa": "DAPET", "wakif": "H.SAYIB SP.MMA", "peruntukan": "Musholla", "luas_m2": 420.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "1/14/2009"}, {"no": 77, "desa": "DAPET", "wakif": "MARKUAT", "peruntukan": "Masjid", "luas_m2": 420.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "5/11/2023"}, {"no": 78, "desa": "DAPET", "wakif": "YENI", "peruntukan": "Masjid", "luas_m2": 305.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "5/11/2023"}, {"no": 79, "desa": "DAPET", "wakif": "Suhadak", "peruntukan": "Sekolah", "luas_m2": 491.0, "nazhir": "NU /Farihin", "tanggal_aiw": "01/03/2021"}, {"no": 80, "desa": "DOHOAGUNG", "wakif": "NGADIMIN", "peruntukan": "Masjid", "luas_m2": 490.0, "nazhir": "HASLAM", "tanggal_aiw": "9/10/1990"}, {"no": 81, "desa": "DOHOAGUNG", "wakif": "IRAH P.PONI", "peruntukan": "Masjid", "luas_m2": 805.0, "nazhir": "HASLAM", "tanggal_aiw": "11/26/1990"}, {"no": 82, "desa": "DOHOAGUNG", "wakif": "RESO WIRJO SINOM", "peruntukan": "Masjid", "luas_m2": 270.0, "nazhir": "HASLAM", "tanggal_aiw": "11/26/1990"}, {"no": 83, "desa": "DOHOAGUNG", "wakif": "WONGSO LAKSONO", "peruntukan": "Musholla", "luas_m2": 160.0, "nazhir": "HASLAM", "tanggal_aiw": "11/26/1990"}, {"no": 84, "desa": "DOHOAGUNG", "wakif": "KATRIM", "peruntukan": "Masjid", "luas_m2": 2804.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "2/8/2011"}, {"no": 85, "desa": "DOHOAGUNG", "wakif": "WARIS", "peruntukan": "Sosial Lainnya", "luas_m2": 330.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "2/8/2011"}, {"no": 86, "desa": "GANGGANG", "wakif": "WONGSO REJO", "peruntukan": "Sekolah", "luas_m2": 960.0, "nazhir": "ABD.LATIF", "tanggal_aiw": "9/11/1990"}, {"no": 87, "desa": "GANGGANG", "wakif": "NGADONO P.RAWI", "peruntukan": "Sekolah", "luas_m2": 645.0, "nazhir": "ABD.LATIF", "tanggal_aiw": "2/5/1991"}, {"no": 88, "desa": "GANGGANG", "wakif": "DARMO", "peruntukan": "Masjid", "luas_m2": 1006.0, "nazhir": "ABD.LATIF", "tanggal_aiw": "11/22/1991"}, {"no": 89, "desa": "GANGGANG", "wakif": "PIK.P.SITI", "peruntukan": "Musholla", "luas_m2": 40.0, "nazhir": "ABD.LATIF", "tanggal_aiw": "10/14/1992"}, {"no": 90, "desa": "GANGGANG", "wakif": "SATU", "peruntukan": "Sekolah", "luas_m2": 407.0, "nazhir": "NU /Farihin", "tanggal_aiw": "3/14/2024"}, {"no": 91, "desa": "JOMBANGDELIK", "wakif": "MAT SAKIM", "peruntukan": "Masjid", "luas_m2": 378.0, "nazhir": "SENAWI", "tanggal_aiw": "10/10/1991"}, {"no": 92, "desa": "JOMBANGDELIK", "wakif": "MASNURI", "peruntukan": "Sekolah", "luas_m2": 576.0, "nazhir": "SENAWI", "tanggal_aiw": "10/6/1992"}, {"no": 93, "desa": "JOMBANGDELIK", "wakif": "ARTI", "peruntukan": "Musholla", "luas_m2": 109.0, "nazhir": "SENAWI", "tanggal_aiw": "10/6/1992"}, {"no": 94, "desa": "JOMBANGDELIK", "wakif": "SUWADJI", "peruntukan": "Musholla", "luas_m2": 623.0, "nazhir": "FARKAN HS", "tanggal_aiw": "2/8/2010"}, {"no": 95, "desa": "JOMBANGDELIK", "wakif": "YASMAN", "peruntukan": "Sekolah", "luas_m2": 169.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 96, "desa": "JOMBANGDELIK", "wakif": "Sudarman,S.Pd", "peruntukan": "Musholla", "luas_m2": 100.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 97, "desa": "JOMBANGDELIK", "wakif": "Hadi Susanto", "peruntukan": "Musholla", "luas_m2": 150.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "16/02/2022"}, {"no": 98, "desa": "KARANGSEMANDING", "wakif": "RANTIMO", "peruntukan": "Masjid", "luas_m2": 457.0, "nazhir": "DAKIM", "tanggal_aiw": "9/11/1990"}, {"no": 99, "desa": "KARANGSEMANDING", "wakif": "GADING P. SRIAH", "peruntukan": "Masjid", "luas_m2": 369.0, "nazhir": "DAKIM", "tanggal_aiw": "11/19/1991"}, {"no": 100, "desa": "KARANGSEMANDING", "wakif": "NITI REJO KADAM", "peruntukan": "Masjid", "luas_m2": 800.0, "nazhir": "H.MOH.SAWAM", "tanggal_aiw": "9/7/1990"}, {"no": 101, "desa": "KARANGSEMANDING", "wakif": "KOYAN", "peruntukan": "Masjid", "luas_m2": 313.0, "nazhir": "DAKIM", "tanggal_aiw": "9/6/1990"}, {"no": 102, "desa": "KARANGSEMANDING", "wakif": "TAMU", "peruntukan": "Masjid", "luas_m2": 1503.0, "nazhir": "DAKIM", "tanggal_aiw": "11/19/1990"}, {"no": 103, "desa": "KARANGSEMANDING", "wakif": "H.M.IKSAN", "peruntukan": "Sekolah", "luas_m2": 2592.0, "nazhir": "DAKIM", "tanggal_aiw": "9/6/1990"}, {"no": 104, "desa": "KARANGSEMANDING", "wakif": "RIDWAN", "peruntukan": "Masjid", "luas_m2": 209.0, "nazhir": "DAKIM", "tanggal_aiw": "1/5/1991"}, {"no": 105, "desa": "KARANGSEMANDING", "wakif": "TAMU", "peruntukan": "Sosial Lainnya", "luas_m2": 47.0, "nazhir": "DAKIM", "tanggal_aiw": "11/19/1990"}, {"no": 106, "desa": "KARANGSEMANDING", "wakif": "IJAN", "peruntukan": "Musholla", "luas_m2": 211.0, "nazhir": "DAKIM", "tanggal_aiw": "8/18/1992"}, {"no": 107, "desa": "KARANGSEMANDING", "wakif": "MA'RUF", "peruntukan": "Masjid", "luas_m2": 578.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "1/28/2011"}, {"no": 108, "desa": "KARANGSEMANDING", "wakif": "Gufron,S.Pd.I", "peruntukan": "Sekolah", "luas_m2": 446.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "15/02/2022"}, {"no": 109, "desa": "KARANGSEMANDING", "wakif": "Sumi", "peruntukan": "Masjid", "luas_m2": 174.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "29/03/2022"}, {"no": 110, "desa": "KARANGSEMANDING", "wakif": "Af Dinawi,Drs", "peruntukan": "Masjid", "luas_m2": 102.0, "nazhir": "Muhammadiyah", "tanggal_aiw": "25/06/2022"}, {"no": 111, "desa": "KEDUNGPRING", "wakif": "B.DJUNI", "peruntukan": "Masjid", "luas_m2": 540.0, "nazhir": "MOH.UMAR", "tanggal_aiw": "2/28/1991"}, {"no": 112, "desa": "KEDUNGPRING", "wakif": "RATEMI B.RANTIMAN", "peruntukan": "Musholla", "luas_m2": 170.0, "nazhir": "MOH.UMAR", "tanggal_aiw": "3/21/1991"}, {"no": 113, "desa": "KEDUNGPRING", "wakif": "S.GIMIN", "peruntukan": "Musholla", "luas_m2": 390.0, "nazhir": "MOH.UMAR", "tanggal_aiw": "3/21/1991"}, {"no": 114, "desa": "KEDUNGPRING", "wakif": "SINGO", "peruntukan": "Musholla", "luas_m2": 385.0, "nazhir": "MOH.UMAR", "tanggal_aiw": "3/29/1991"}, {"no": 115, "desa": "KEDUNGPRING", "wakif": "RASYIDAH", "peruntukan": "Masjid", "luas_m2": 497.0, "nazhir": "MUHAJID", "tanggal_aiw": "8/11/1992"}, {"no": 116, "desa": "KEDUNGPRING", "wakif": "H.ABD.LATIF", "peruntukan": "Sosial Lainnya", "luas_m2": 586.0, "nazhir": "MUHAMMADIYAH", "tanggal_aiw": "2/20/1992"}, {"no": 117, "desa": "KEDUNGPRING", "wakif": "H.ABD LATIF", "peruntukan": "Masjid", "luas_m2": 2000.0, "nazhir": "MOH UMAR", "tanggal_aiw": "9/26/1992"}, {"no": 118, "desa": "KEDUNGPRING", "wakif": "AMINAH", "peruntukan": "Musholla", "luas_m2": 280.0, "nazhir": "MOH ILHAM", "tanggal_aiw": "2/20/1999"}, {"no": 119, "desa": "KEDUNGPRING", "wakif": "JAYUS", "peruntukan": "Masjid", "luas_m2": 263.0, "nazhir": "M.KHALAL", "tanggal_aiw": "2/15/2007"}, {"no": 120, "desa": "KEDUNGPRING", "wakif": "NASIH", "peruntukan": "Makam", "luas_m2": 1970.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "1/22/2013"}, {"no": 121, "desa": "KEDUNGPRING", "wakif": "M.KHUSAIRI", "peruntukan": "Masjid", "luas_m2": 85.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "10/17/2013"}, {"no": 122, "desa": "KEDUNGPRING", "wakif": "M.KHUSAIRI", "peruntukan": "Masjid", "luas_m2": 466.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "10/17/2013"}, {"no": 123, "desa": "KEDUNGPRING", "wakif": "SULASTRI", "peruntukan": "Musholla", "luas_m2": 258.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "2/11/2015"}, {"no": 124, "desa": "KEDUNGSUMBER", "wakif": "WASIYATUN", "peruntukan": "Masjid", "luas_m2": 128.0, "nazhir": "SUGIANTO", "tanggal_aiw": "11/22/1990"}, {"no": 125, "desa": "KEDUNGSUMBER", "wakif": "SUDJA'I", "peruntukan": "Masjid", "luas_m2": 140.0, "nazhir": "SUGIANTO", "tanggal_aiw": "11/22/1990"}, {"no": 126, "desa": "KEDUNGSUMBER", "wakif": "PAGOEN P.MUNI", "peruntukan": "Musholla", "luas_m2": 63.0, "nazhir": "SUGIANTO", "tanggal_aiw": "9/4/1990"}, {"no": 127, "desa": "KEDUNGSUMBER", "wakif": "KASMAH", "peruntukan": "Masjid", "luas_m2": 695.0, "nazhir": "SUGIANTO", "tanggal_aiw": "2/28/1991"}, {"no": 128, "desa": "KEDUNGSUMBER", "wakif": "MUAH", "peruntukan": "Masjid", "luas_m2": 1570.0, "nazhir": "SUGIANTO", "tanggal_aiw": "6/22/1991"}, {"no": 129, "desa": "KEDUNGSUMBER", "wakif": "M.MUDJAROT", "peruntukan": "Musholla", "luas_m2": 450.0, "nazhir": "MUJAHID", "tanggal_aiw": "11/8/1992"}, {"no": 130, "desa": "KEDUNGSUMBER", "wakif": "SUKRI", "peruntukan": "Musholla", "luas_m2": 1302.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "1/28/2011"}, {"no": 131, "desa": "KEDUNGSUMBER", "wakif": "SUKRI", "peruntukan": "Masjid", "luas_m2": 2369.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "1/28/2011"}, {"no": 132, "desa": "KEDUNGSUMBER", "wakif": "GIMAN SISWANTO", "peruntukan": "Sosial Lainnya", "luas_m2": 993.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "4/4/2011"}, {"no": 133, "desa": "KEDUNGSUMBER", "wakif": "RIFA'I", "peruntukan": "Musholla", "luas_m2": 89.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "10/17/2013"}, {"no": 134, "desa": "KEDUNGSUMBER", "wakif": "KH.MASBUCHIN FAQIH", "peruntukan": "Pesantren", "luas_m2": 26920.0, "nazhir": "H.AHMAD SUCHAIMI", "tanggal_aiw": "12/17/2013"}, {"no": 135, "desa": "KEDUNGSUMBER", "wakif": "ZUMAROTUS SHOLIHAH", "peruntukan": "Musholla", "luas_m2": 48.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 136, "desa": "KEDUNGSUMBER", "wakif": "Djoko Nur Cahyo", "peruntukan": "Masjid", "luas_m2": 964.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "01/04/2022"}, {"no": 137, "desa": "KEDUNGSUMBER", "wakif": "Malik", "peruntukan": "Musholla", "luas_m2": 150.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "29 /03 2022"}, {"no": 138, "desa": "KLOTOK", "wakif": "P.SIDIK AL PODO", "peruntukan": "Sosial Lainnya", "luas_m2": 1586.0, "nazhir": "ALI KHOSNAN", "tanggal_aiw": "8/16/1992"}, {"no": 139, "desa": "KLOTOK", "wakif": "WONGSO", "peruntukan": "Musholla", "luas_m2": 1860.0, "nazhir": "ALI HUSNAN", "tanggal_aiw": "8/29/1992"}, {"no": 140, "desa": "KLOTOK", "wakif": "WIRO SETRO TAKIM", "peruntukan": "Masjid", "luas_m2": 468.0, "nazhir": "ALI KUSNAN", "tanggal_aiw": "9/8/1990"}, {"no": 141, "desa": "KLOTOK", "wakif": "BEDJO SUNARYO", "peruntukan": "Masjid", "luas_m2": 1220.0, "nazhir": "MUHAMMAD", "tanggal_aiw": "10/15/2003"}, {"no": 142, "desa": "KLOTOK", "wakif": "BEDJO SUNARYO", "peruntukan": "Masjid", "luas_m2": 1680.0, "nazhir": "MUHAMMAD", "tanggal_aiw": "10/15/2003"}, {"no": 143, "desa": "KLOTOK", "wakif": "BEDJO SUNARYO", "peruntukan": "Musholla", "luas_m2": 1369.0, "nazhir": "MUHAMMAD", "tanggal_aiw": "10/15/2003"}, {"no": 144, "desa": "KLOTOK", "wakif": "BEDJO SUNARYO", "peruntukan": "Masjid", "luas_m2": 1527.0, "nazhir": "MUHAMMAD", "tanggal_aiw": "0003-01-15"}, {"no": 145, "desa": "KLOTOK", "wakif": "BEDJO SUNARYO", "peruntukan": "Musholla", "luas_m2": 369.0, "nazhir": "MUHAMMAD", "tanggal_aiw": "10/15/2003"}, {"no": 146, "desa": "KLOTOK", "wakif": "SOLICHAN", "peruntukan": "Masjid", "luas_m2": 255.0, "nazhir": "CHUSNAN ALI", "tanggal_aiw": "9/13/1983"}, {"no": 147, "desa": "KLOTOK", "wakif": "PARNO", "peruntukan": "Masjid", "luas_m2": 180.0, "nazhir": "KOSIM", "tanggal_aiw": "6/11/2013"}, {"no": 148, "desa": "KLOTOK", "wakif": "ADJI SAPUTRO", "peruntukan": "Sosial Lainnya", "luas_m2": 5334.0, "nazhir": "A.CHUSAINI", "tanggal_aiw": "9/23/2014"}, {"no": 149, "desa": "KLOTOK", "wakif": "SOLICHAN", "peruntukan": "Masjid", "luas_m2": 1745.0, "nazhir": "CHUSNAN ALI", "tanggal_aiw": "9/13/1983"}, {"no": 150, "desa": "KLOTOK", "wakif": "SOFIYAN", "peruntukan": "Masjid", "luas_m2": 602.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "8/17/2023"}, {"no": 151, "desa": "KLOTOK", "wakif": "Suto", "peruntukan": "Musholla", "luas_m2": 40.0, "nazhir": "NU /Farihin", "tanggal_aiw": "09/02/2022"}, {"no": 152, "desa": "KLOTOK", "wakif": "Rustinah", "peruntukan": "Pesantren", "luas_m2": 750.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "08/11/2021"}, {"no": 153, "desa": "MOJOGEDE", "wakif": "GISAH B. RANOE", "peruntukan": "Musholla", "luas_m2": 275.0, "nazhir": "ABD.ROHMAN", "tanggal_aiw": "9/11/1990"}, {"no": 154, "desa": "MOJOGEDE", "wakif": "LANGSIM B.PILIH", "peruntukan": "Masjid", "luas_m2": 1265.0, "nazhir": "ABD.ROHMAN", "tanggal_aiw": "12/6/1990"}, {"no": 155, "desa": "MOJOGEDE", "wakif": "KADIR P.RAWAN", "peruntukan": "Masjid", "luas_m2": 739.0, "nazhir": "ABD.ROHMAN", "tanggal_aiw": "9/11/1990"}, {"no": 156, "desa": "MOJOGEDE", "wakif": "KASNI", "peruntukan": "Masjid", "luas_m2": 85.0, "nazhir": "ABD.ROHMAN", "tanggal_aiw": "12/26/1990"}, {"no": 157, "desa": "MOJOGEDE", "wakif": "ASIH", "peruntukan": "Masjid", "luas_m2": 202.0, "nazhir": "MUHAJID", "tanggal_aiw": "6/24/1991"}, {"no": 158, "desa": "MOJOGEDE", "wakif": "MUSTOFA", "peruntukan": "Masjid", "luas_m2": 272.0, "nazhir": "H.DOEL MATIN", "tanggal_aiw": "5/3/2007"}, {"no": 159, "desa": "MOJOGEDE", "wakif": "MOH. HUDA", "peruntukan": "Makam", "luas_m2": 1111.0, "nazhir": "SUMADIYONO", "tanggal_aiw": "1/21/2022"}, {"no": 160, "desa": "MOJOGEDE", "wakif": "Noh.Huda", "peruntukan": "Pesantren", "luas_m2": 1548.0, "nazhir": "Yayasan Assalam Nunik Khurdiatun", "tanggal_aiw": "08/12/2022"}, {"no": 161, "desa": "MOJOGEDE", "wakif": "Moh. Mustofa", "peruntukan": "Musholla", "luas_m2": 214.0, "nazhir": "NU /Farihin", "tanggal_aiw": "01/03/2021"}, {"no": 162, "desa": "NGAMPEL", "wakif": "ABDULLAH", "peruntukan": "Masjid", "luas_m2": 400.0, "nazhir": "A.POCHID", "tanggal_aiw": "9/22/1990"}, {"no": 163, "desa": "NGAMPEL", "wakif": "DJAMALI", "peruntukan": "Masjid", "luas_m2": 319.0, "nazhir": "A.POCHID", "tanggal_aiw": "9/12/1990"}, {"no": 164, "desa": "NGAMPEL", "wakif": "KAMTI", "peruntukan": "Musholla", "luas_m2": 50.0, "nazhir": "ABD.POKID", "tanggal_aiw": "10/13/1992"}, {"no": 165, "desa": "NGAMPEL", "wakif": "SARTAM", "peruntukan": "Musholla", "luas_m2": 115.0, "nazhir": "A.POCHID", "tanggal_aiw": "10/31/1992"}, {"no": 166, "desa": "NGAMPEL", "wakif": "ASIYAH", "peruntukan": "Musholla", "luas_m2": 38.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 167, "desa": "NGAMPEL", "wakif": "SULIADI", "peruntukan": "Musholla", "luas_m2": 18.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 168, "desa": "NGAMPEL", "wakif": "H.SAPUAN", "peruntukan": "Masjid", "luas_m2": 807.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 169, "desa": "NGAMPEL", "wakif": "RUKIMAH", "peruntukan": "Musholla", "luas_m2": 24.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 170, "desa": "NGASIN", "wakif": "H.SANI", "peruntukan": "Masjid", "luas_m2": 7545.0, "nazhir": "H.MUSTHOFA", "tanggal_aiw": "0000-00-00"}, {"no": 171, "desa": "NGASIN", "wakif": "KATAM", "peruntukan": "Masjid", "luas_m2": 910.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "9/11/1990"}, {"no": 172, "desa": "NGASIN", "wakif": "WAJIB", "peruntukan": "Masjid", "luas_m2": 153.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "9/11/1990"}, {"no": 173, "desa": "NGASIN", "wakif": "SALIM P.RASIM", "peruntukan": "Masjid", "luas_m2": 170.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "9/11/1990"}, {"no": 174, "desa": "NGASIN", "wakif": "TASIR", "peruntukan": "Masjid", "luas_m2": 1055.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "9/11/1990"}, {"no": 175, "desa": "NGASIN", "wakif": "LEGONO", "peruntukan": "Masjid", "luas_m2": 1347.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "10/10/1991"}, {"no": 176, "desa": "NGASIN", "wakif": "H.RODIYAH", "peruntukan": "Sekolah", "luas_m2": 559.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "10/10/1991"}, {"no": 177, "desa": "NGASIN", "wakif": "H.AMINAH", "peruntukan": "Masjid", "luas_m2": 1886.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "10/10/1991"}, {"no": 178, "desa": "NGASIN", "wakif": "MARIYATI", "peruntukan": "Pesantren", "luas_m2": 1400.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "1/7/1999"}, {"no": 179, "desa": "NGASIN", "wakif": "H.MASYKUR", "peruntukan": "Masjid", "luas_m2": 7410.0, "nazhir": "H.MUSTOFA", "tanggal_aiw": "0999-08-23"}, {"no": 180, "desa": "NGASIN", "wakif": "AHDA DINNI KURNIAWATI", "peruntukan": "Pesantren", "luas_m2": 1887.0, "nazhir": "KH.IHYA'ULUMUDDIN", "tanggal_aiw": "0011-08-28"}, {"no": 181, "desa": "NGASIN", "wakif": "AHDA DINNI KURNIAWATI", "peruntukan": "Pesantren", "luas_m2": 3959.0, "nazhir": "KH.IHYA'ULUMUDDIN", "tanggal_aiw": "0011-08-28"}, {"no": 182, "desa": "NGASIN", "wakif": "MARIADI P DUK", "peruntukan": "Sosial Lainnya", "luas_m2": 131.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "4/10/2015"}, {"no": 183, "desa": "NGASIN", "wakif": "Mariyati", "peruntukan": "Pesantren", "luas_m2": 500.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "23/02/2022"}, {"no": 184, "desa": "NGASIN", "wakif": "Ahmad Hishol Muttaqin,S.Ag", "peruntukan": "Pesantren", "luas_m2": 1188.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "23/02/2022"}, {"no": 185, "desa": "NGASIN", "wakif": "Wujud AM", "peruntukan": "Sekolah", "luas_m2": 1218.0, "nazhir": "NU /Farihin", "tanggal_aiw": "01/03/2021"}, {"no": 186, "desa": "NGASIN", "wakif": "Nursan", "peruntukan": "Masjid", "luas_m2": 1920.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "01/10/2021"}, {"no": 187, "desa": "NGASIN", "wakif": "Suradi", "peruntukan": "Sekolah", "luas_m2": 507.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "01/10/2021"}, {"no": 188, "desa": "NGASIN", "wakif": "Utriyah", "peruntukan": "Masjid", "luas_m2": 1054.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "01/10/2021"}, {"no": 189, "desa": "NGASIN", "wakif": "Simah", "peruntukan": "Masjid", "luas_m2": 1193.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "01/10/2021"}, {"no": 190, "desa": "NGASIN", "wakif": "Timan", "peruntukan": "Masjid", "luas_m2": 3072.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "01/10/2021"}, {"no": 191, "desa": "NGASIN", "wakif": "Ciptono", "peruntukan": "Masjid", "luas_m2": 870.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "01/10/2021"}, {"no": 192, "desa": "NGASIN", "wakif": "Muhammad Yahya,Ama", "peruntukan": "Sekolah", "luas_m2": 507.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "01/10/2021"}, {"no": 193, "desa": "NGASIN", "wakif": "Saudah", "peruntukan": "Masjid", "luas_m2": 7210.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "18/10/2021"}, {"no": 194, "desa": "NGASIN", "wakif": "Siti Asiyah", "peruntukan": "Masjid", "luas_m2": 3000.0, "nazhir": "NU / Ahmad Nurul Huda,S.H.MK,n.", "tanggal_aiw": "18/10/2021"}, {"no": 195, "desa": "NGASIN", "wakif": "MUHTADI", "peruntukan": "Sekolah", "luas_m2": 1300.0, "nazhir": "NU / FARIHIN", "tanggal_aiw": "14/06/2024"}, {"no": 196, "desa": "PACUH", "wakif": "SAINI B. SABIN", "peruntukan": "Sekolah", "luas_m2": 1645.0, "nazhir": "MATALI", "tanggal_aiw": "9/8/1990"}, {"no": 197, "desa": "PACUH", "wakif": "MATALI", "peruntukan": "Musholla", "luas_m2": 180.0, "nazhir": "MATALI", "tanggal_aiw": "11/6/1990"}, {"no": 198, "desa": "PACUH", "wakif": "MATALI", "peruntukan": "Masjid", "luas_m2": 970.0, "nazhir": "MATALI", "tanggal_aiw": "11/6/1990"}, {"no": 199, "desa": "PACUH", "wakif": "MATALI", "peruntukan": "Musholla", "luas_m2": 97.0, "nazhir": "MATALI", "tanggal_aiw": "11/6/1990"}, {"no": 200, "desa": "PACUH", "wakif": "MATALI", "peruntukan": "Masjid", "luas_m2": 1825.0, "nazhir": "MATALI", "tanggal_aiw": "11/6/1990"}, {"no": 201, "desa": "PACUH", "wakif": "RIBUT A.MODIN", "peruntukan": "Masjid", "luas_m2": 558.0, "nazhir": "MATALI", "tanggal_aiw": "9/23/1991"}, {"no": 202, "desa": "PACUH", "wakif": "MOH ZAINUDDIN", "peruntukan": "Pesantren", "luas_m2": 320.0, "nazhir": "MATALI", "tanggal_aiw": "10/27/1992"}, {"no": 203, "desa": "PACUH", "wakif": "NURYANI", "peruntukan": "Sekolah", "luas_m2": 2607.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "3/17/2023"}, {"no": 204, "desa": "PACUH", "wakif": "IKSAN ARIF", "peruntukan": "Masjid", "luas_m2": 410.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "6/27/2023"}, {"no": 205, "desa": "PACUH", "wakif": "NUR HASANAH", "peruntukan": "Sekolah", "luas_m2": 123.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "10/2/2023"}, {"no": 206, "desa": "PINGGIR", "wakif": "MANSUR", "peruntukan": "Masjid", "luas_m2": 910.0, "nazhir": "HASYIM", "tanggal_aiw": "3/2/1991"}, {"no": 207, "desa": "PINGGIR", "wakif": "PATI B.PODO", "peruntukan": "Masjid", "luas_m2": 460.0, "nazhir": "HASYIM", "tanggal_aiw": "6/22/1991"}, {"no": 208, "desa": "PINGGIR", "wakif": "ASIM", "peruntukan": "Masjid", "luas_m2": 539.0, "nazhir": "HASYIM", "tanggal_aiw": "9/20/1990"}, {"no": 209, "desa": "PINGGIR", "wakif": "MATENI B.SABIDIN", "peruntukan": "Masjid", "luas_m2": 1225.0, "nazhir": "HASYIM", "tanggal_aiw": "3/2/1991"}, {"no": 210, "desa": "PINGGIR", "wakif": "TAYIB", "peruntukan": "Musholla", "luas_m2": 91.0, "nazhir": "HASYIM", "tanggal_aiw": "10/11/1992"}, {"no": 211, "desa": "PINGGIR", "wakif": "Moh.Arsyim", "peruntukan": "Masjid", "luas_m2": 450.0, "nazhir": "NU /Farihin", "tanggal_aiw": "09/02/2022"}, {"no": 212, "desa": "PINGGIR", "wakif": "Rupa`i", "peruntukan": "Musholla", "luas_m2": 19.0, "nazhir": "NU /Farihin", "tanggal_aiw": "01/10/2021"}, {"no": 213, "desa": "PUCUNG", "wakif": "WONGSOREJO", "peruntukan": "Masjid", "luas_m2": 127.0, "nazhir": "ABU QOSIM", "tanggal_aiw": "3/3/1991"}, {"no": 214, "desa": "PUCUNG", "wakif": "RAWAT", "peruntukan": "Musholla", "luas_m2": 420.0, "nazhir": "ABU QOSIM", "tanggal_aiw": "3/6/1991"}, {"no": 215, "desa": "PUCUNG", "wakif": "ABU QOSIM", "peruntukan": "Masjid", "luas_m2": 327.0, "nazhir": "MUHAJID", "tanggal_aiw": "0191-03-03"}, {"no": 216, "desa": "PUCUNG", "wakif": "SUPI'I B.RW", "peruntukan": "Masjid", "luas_m2": 345.0, "nazhir": "ABU QOSIM", "tanggal_aiw": "3/6/1991"}, {"no": 217, "desa": "PUCUNG", "wakif": "H.AFANDI", "peruntukan": "Sekolah", "luas_m2": 640.0, "nazhir": "SUGENG ISMAIL", "tanggal_aiw": "2/17/1999"}, {"no": 218, "desa": "PUCUNG", "wakif": "SUJONO", "peruntukan": "Masjid", "luas_m2": 140.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 219, "desa": "SEKARPUTIH", "wakif": "SAINING", "peruntukan": "Masjid", "luas_m2": 745.0, "nazhir": "KASDAN", "tanggal_aiw": "9/10/1990"}, {"no": 220, "desa": "SEKARPUTIH", "wakif": "TOENDJIH", "peruntukan": "Masjid", "luas_m2": 645.0, "nazhir": "KASDAM", "tanggal_aiw": "9/10/1990"}, {"no": 221, "desa": "SEKARPUTIH", "wakif": "AHMAD KHUSAINI", "peruntukan": "Musholla", "luas_m2": 132.0, "nazhir": "MUHAMMADIYAH", "tanggal_aiw": "1/2/1999"}, {"no": 222, "desa": "SEKARPUTIH", "wakif": "HARNI", "peruntukan": "Masjid", "luas_m2": 180.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "12/30/2013"}, {"no": 223, "desa": "TANAHLANDEAN", "wakif": "KASEM", "peruntukan": "Masjid", "luas_m2": 90.0, "nazhir": "SUWAJIR", "tanggal_aiw": "9/14/1992"}, {"no": 224, "desa": "TANAHLANDEAN", "wakif": "WAGE", "peruntukan": "Masjid", "luas_m2": 148.0, "nazhir": "SUWAJIR", "tanggal_aiw": "9/14/1991"}, {"no": 225, "desa": "TANAHLANDEAN", "wakif": "RAWAT", "peruntukan": "Masjid", "luas_m2": 107.0, "nazhir": "SUWAJIR", "tanggal_aiw": "9/14/1991"}, {"no": 226, "desa": "TANAHLANDEAN", "wakif": "SAWIJAN", "peruntukan": "Masjid", "luas_m2": 224.0, "nazhir": "SUWAJIR", "tanggal_aiw": "9/14/1991"}, {"no": 227, "desa": "TANAHLANDEAN", "wakif": "Ngatiman", "peruntukan": "Sekolah", "luas_m2": 114.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 228, "desa": "TANAHLANDEAN", "wakif": "Suroto", "peruntukan": "Musholla", "luas_m2": 78.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 229, "desa": "TANAHLANDEAN", "wakif": "Ngatiman", "peruntukan": "Masjid", "luas_m2": 54.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 230, "desa": "TANAHLANDEAN", "wakif": "Rustiningsih", "peruntukan": "Musholla", "luas_m2": 85.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 231, "desa": "TANAHLANDEAN", "wakif": "Udi", "peruntukan": "Musholla", "luas_m2": 56.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 232, "desa": "TANAHLANDEAN", "wakif": "Aisah", "peruntukan": "Masjid", "luas_m2": 230.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 233, "desa": "TANAHLANDEAN", "wakif": "Pu`ah", "peruntukan": "Masjid", "luas_m2": 342.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 234, "desa": "TANAHLANDEAN", "wakif": "Pu`ah", "peruntukan": "Sekolah", "luas_m2": 280.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 235, "desa": "TANAHLANDEAN", "wakif": "Giman", "peruntukan": "Sekolah", "luas_m2": 355.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "24/01/2022"}, {"no": 236, "desa": "TANAHLANDEAN", "wakif": "Feri Hermawan", "peruntukan": "Musholla", "luas_m2": 285.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "09/02/2022"}, {"no": 237, "desa": "TANAHLANDEAN", "wakif": "Feri Hermawan", "peruntukan": "Sekolah", "luas_m2": 285.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "09/02/2022"}, {"no": 238, "desa": "TANAHLANDEAN", "wakif": "Supartun", "peruntukan": "Musholla", "luas_m2": 50.0, "nazhir": "Badan Hukum NU /Farikin", "tanggal_aiw": "09/02/2022"}, {"no": 239, "desa": "TENGGOR", "wakif": "DUGEL", "peruntukan": "Musholla", "luas_m2": 360.0, "nazhir": "A.JAMAL", "tanggal_aiw": "10/25/1992"}, {"no": 240, "desa": "TENGGOR", "wakif": "GIMAN SISWANTO", "peruntukan": "Sosial Lainnya", "luas_m2": 40.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "4/4/2011"}, {"no": 241, "desa": "TENGGOR", "wakif": "W.K.SEMAN", "peruntukan": "Masjid", "luas_m2": 595.0, "nazhir": "M.HASJIM", "tanggal_aiw": "11/19/1992"}, {"no": 242, "desa": "WAHAS", "wakif": "DJAI B.SOEROKROMO", "peruntukan": "Masjid", "luas_m2": 188.0, "nazhir": "H.SOLEH", "tanggal_aiw": "9/11/1990"}, {"no": 243, "desa": "WAHAS", "wakif": "PARLI B DASIMAN", "peruntukan": "Masjid", "luas_m2": 863.0, "nazhir": "H.SOLEH", "tanggal_aiw": "9/11/1990"}, {"no": 244, "desa": "WAHAS", "wakif": "Nurjanah", "peruntukan": "Makam", "luas_m2": 525.0, "nazhir": "Muslimin", "tanggal_aiw": "09/02/2022"}, {"no": 245, "desa": "WAHAS", "wakif": "Drs.Warto,M.Si", "peruntukan": "Sosial Lainnya", "luas_m2": 3633.0, "nazhir": "Kusman Hadi", "tanggal_aiw": "16/02/2022"}, {"no": 246, "desa": "WONOREJO", "wakif": "SARIM", "peruntukan": "Masjid", "luas_m2": 445.0, "nazhir": "JAMAL", "tanggal_aiw": "2/21/1991"}, {"no": 247, "desa": "WONOREJO", "wakif": "SUTRIS", "peruntukan": "Masjid", "luas_m2": 150.0, "nazhir": "JAMAL", "tanggal_aiw": "2/21/1991"}, {"no": 248, "desa": "WONOREJO", "wakif": "RADI P.PII", "peruntukan": "Masjid", "luas_m2": 260.0, "nazhir": "JAMAL", "tanggal_aiw": "12/13/1990"}, {"no": 249, "desa": "WONOREJO", "wakif": "TAYIB", "peruntukan": "Sosial Lainnya", "luas_m2": 106.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "4/4/2011"}, {"no": 250, "desa": "WONOREJO", "wakif": "SITI MUTMAINNAH", "peruntukan": "Sosial Lainnya", "luas_m2": 797.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "9/23/2014"}, {"no": 251, "desa": "WONOREJO", "wakif": "BUDIONO", "peruntukan": "Sekolah", "luas_m2": 1057.0, "nazhir": "ORGANISASI NU", "tanggal_aiw": "6/27/2023"}, {"no": 252, "desa": "WONOREJO", "wakif": "-", "peruntukan": "Sosial Lainnya", "luas_m2": "", "nazhir": "ORGANISASI NU", "tanggal_aiw": ""}, {"no": 253, "desa": "WONOREJO", "wakif": "Roto", "peruntukan": "Sosial Lainnya", "luas_m2": 114.0, "nazhir": "Ponco", "tanggal_aiw": "25/07/2022"}, {"no": 254, "desa": "WOTANSARI", "wakif": "MARDASIM", "peruntukan": "Musholla", "luas_m2": 490.0, "nazhir": "WALAS HP", "tanggal_aiw": "3/7/1991"}, {"no": 255, "desa": "WOTANSARI", "wakif": "TANI", "peruntukan": "Masjid", "luas_m2": 500.0, "nazhir": "WALAS HP", "tanggal_aiw": "3/7/1991"}, {"no": 256, "desa": "WOTANSARI", "wakif": "SRIATUN", "peruntukan": "Masjid", "luas_m2": 173.0, "nazhir": "MUHAMMAD REBAN", "tanggal_aiw": "4/5/2007"}, {"no": 257, "desa": "WOTANSARI", "wakif": "HARIANTO", "peruntukan": "Masjid", "luas_m2": 300.0, "nazhir": "MUHAMMAD REBAN", "tanggal_aiw": "9/21/2012"}, {"no": 258, "desa": "WOTANSARI", "wakif": "Nur Wachid", "peruntukan": "Masjid", "luas_m2": 175.0, "nazhir": "NU / FARIHIN", "tanggal_aiw": "3/27/2024"}, {"no": 259, "desa": "WOTANSARI", "wakif": "Sudati", "peruntukan": "Masjid", "luas_m2": 135.0, "nazhir": "NU / FARIHIN", "tanggal_aiw": "3/27/2024"}, {"no": 260, "desa": "WOTANSARI", "wakif": "Djuki", "peruntukan": "Masjid", "luas_m2": 172.0, "nazhir": "NU / FARIHIN", "tanggal_aiw": "3/27/2024"}];
+const TOP10_BIDANG = {"labels": ["BALONGPANGGANG", "NGASIN", "TANAHLANDEAN", "KLOTOK", "BRANGKAL", "KEDUNGSUMBER", "KARANGSEMANDING", "KEDUNGPRING", "BABATAN", "PACUH"], "values": [29, 26, 16, 15, 15, 14, 13, 13, 13, 10]};
+const TOP10_LUAS = {"labels": ["NGASIN", "KEDUNGSUMBER", "BALONGPANGGANG", "KLOTOK", "BABATAN", "PACUH", "KEDUNGPRING", "KARANGSEMANDING", "MOJOGEDE", "BANDUNGSEKARAN"], "values": [51951, 35881, 24964, 18985, 9882, 8735, 7890, 7801, 5711, 5492]};
+
+function numberFormat(num) { try { return new Intl.NumberFormat('id-ID').format(Number(num||0)); } catch(e) { return num; } }
+
+(function(){
+  const fDesa = document.getElementById('filter-desa');
+  const fPeruntukan = document.getElementById('filter-peruntukan');
+  const fNazhir = document.getElementById('filter-nazhir');
+  const btnReset = document.getElementById('reset-filters');
+
+  const pageSize = 25;
+  let currentPage = 1;
+  let sortKey = 'no';
+  let sortDir = 'asc';
+
+  const norm = v => String(v||'').trim().toLowerCase();
+
+  function applyFilter(row){
+    const desaSel = norm(fDesa.value);
+    const perSel  = norm(fPeruntukan.value);
+    const nazSel  = norm(fNazhir.value);
+    if(desaSel && norm(row.desa)!==desaSel) return false;
+    if(perSel && norm(row.peruntukan)!==perSel) return false;
+    if(nazSel && norm(row.nazhir)!==nazSel) return false;
+    return true;
+  }
+
+  function getSorted(rows){
+    const arr = rows.slice();
+    arr.sort((a,b)=>{
+      let x=a[sortKey]??'', y=b[sortKey]??'';
+      if(sortKey==='luas_m2' || sortKey==='no') { x=Number(x||0); y=Number(y||0); }
+      if(x<y) return sortDir==='asc'?-1:1;
+      if(x>y) return sortDir==='asc'?1:-1;
+      return 0;
+    });
+    return arr;
+  }
+
+  function renderTable(){
+    const tbody = document.querySelector('#wakaf-table tbody');
+    const pageEl = document.getElementById('pagination');
+    const filtered = DATA.filter(applyFilter);
+    const sorted = getSorted(filtered);
+    const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
+    if(currentPage>totalPages) currentPage=totalPages;
+    const start = (currentPage-1)*pageSize;
+    const slice = sorted.slice(start, start+pageSize);
+    tbody.innerHTML = slice.map((d,idx)=>`
+      <tr>
+        <td>${d.no || (start+idx+1)}</td>
+        <td>${d.desa}</td>
+        <td>${d.wakif}</td>
+        <td>${d.peruntukan}</td>
+        <td>${numberFormat(d.luas_m2)}</td>
+        <td>${d.nazhir}</td>
+        <td>${d.tanggal_aiw}</td>
+      </tr>
+    `).join('');
+
+    pageEl.innerHTML = '';
+    function addBtn(label, page){
+      const b=document.createElement('button');
+      b.textContent=label;
+      b.disabled = page===currentPage;
+      b.addEventListener('click', ()=>{ currentPage=page; renderTable(); updatePeruntukanChart(); });
+      pageEl.appendChild(b);
+    }
+    addBtn('Prev', Math.max(1, currentPage-1));
+    const totalButtons = Math.min(10, totalPages);
+    let startBtn = Math.max(1, currentPage - Math.floor(totalButtons/2));
+    let endBtn = Math.min(totalPages, startBtn + totalButtons - 1);
+    for(let p=startBtn; p<=endBtn; p++) addBtn(String(p), p);
+    addBtn('Next', Math.min(totalPages, currentPage+1));
+  }
+
+  document.querySelectorAll('#wakaf-table th.sortable').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      const key = th.getAttribute('data-key');
+      if(sortKey===key) sortDir = sortDir==='asc'?'desc':'asc'; else { sortKey=key; sortDir='asc'; }
+      renderTable(); updatePeruntukanChart();
+    });
+  });
+
+  [fDesa,fPeruntukan,fNazhir].forEach(e=>e.addEventListener('change', ()=>{ currentPage=1; renderTable(); updatePeruntukanChart(); }));
+  btnReset.addEventListener('click', ()=>{ fDesa.value=''; fPeruntukan.value=''; fNazhir.value=''; currentPage=1; renderTable(); updatePeruntukanChart(); });
+
+  document.getElementById('btn-export').addEventListener('click', ()=>{
+    const filtered = DATA.filter(applyFilter);
+    const headers = ['No','Desa','Wakif','Peruntukan','Luas (m2)','Nazhir','Tanggal AIW'];
+    const rows = filtered.map((d,i)=>[d.no|| (i+1), d.desa, d.wakif, d.peruntukan, d.luas_m2, d.nazhir, d.tanggal_aiw]);
+    let csv = headers.join(',') + '\n' + rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data-wakaf-balongpanggang.csv'; a.click();
+  });
+
+  function drawBarChart(canvasId, labels, values){
+    const c=document.getElementById(canvasId);
+    const ctx=c.getContext('2d');
+    const W=c.width=c.offsetWidth; const H=c.height=260;
+    ctx.clearRect(0,0,W,H);
+    const max = Math.max(...values,1);
+    const pad = 30; const barGap=10;
+    const n=values.length;
+    const barW = (W - pad*2 - (n-1)*barGap) / n;
+    ctx.font='12px system-ui'; ctx.fillStyle='#0f172a'; ctx.textAlign='center';
+    ctx.strokeStyle='#e5e7eb'; ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, H-pad); ctx.lineTo(W-pad, H-pad); ctx.stroke();
+    values.forEach((v,i)=>{
+      const x = pad + i*(barW+barGap);
+      const h = (H - pad*2) * (v/max);
+      const y = H - pad - h;
+      ctx.fillStyle='#93c5fd'; ctx.fillRect(x, y, barW, h);
+      ctx.fillStyle='#0f172a'; 
+      ctx.fillText(String(v), x+barW/2, y-4);
+      ctx.save(); ctx.translate(x+barW/2, H-pad+12); ctx.rotate(-Math.PI/6); ctx.fillText(labels[i], 0, 0); ctx.restore();
+    });
+  }
+
+  // Peruntukan chart (dynamic to filters)
+  function updatePeruntukanChart(){
+    const filtered = DATA.filter(applyFilter);
+    const counts = {};
+    filtered.forEach(r=>{ const k=(r.peruntukan||'').trim(); counts[k]=(counts[k]||0)+1; });
+    const labels = Object.keys(counts);
+    const values = labels.map(k=>counts[k]);
+    const c=document.getElementById('chart-peruntukan');
+    const ctx=c.getContext('2d');
+    const W=c.width=c.offsetWidth; const H=c.height=260;
+    ctx.clearRect(0,0,W,H);
+    const max = Math.max(...values,1);
+    const pad = 30; const barGap=10;
+    const n=values.length||1;
+    const barW = (W - pad*2 - (n-1)*barGap) / n;
+    ctx.font='12px system-ui'; ctx.fillStyle='#0f172a'; ctx.textAlign='center';
+    ctx.strokeStyle='#e5e7eb'; ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, H-pad); ctx.lineTo(W-pad, H-pad); ctx.stroke();
+    values.forEach((v,i)=>{
+      const x = pad + i*(barW+barGap);
+      const h = (H - pad*2) * (v/max);
+      const y = H - pad - h;
+      ctx.fillStyle='#a7f3d0'; ctx.fillRect(x, y, barW, h);
+      ctx.fillStyle='#0f172a'; 
+      ctx.fillText(String(v), x+barW/2, y-4);
+      ctx.save(); ctx.translate(x+barW/2, H-pad+12); ctx.rotate(-Math.PI/6); ctx.fillText(labels[i], 0, 0); ctx.restore();
+    });
+  }
+
+  // Initial render
+  renderTable();
+  drawBarChart('chart-bidang', TOP10_BIDANG.labels, TOP10_BIDANG.values);
+  drawBarChart('chart-luas', TOP10_LUAS.labels, TOP10_LUAS.values);
+  updatePeruntukanChart();
+})();
+</script>
